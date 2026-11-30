@@ -4,41 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MISSIONS - Plateforme</title>
+<title>MISSIONS — Les talents rencontrent les opportunités</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#17243a}
-header{background:#102b50;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold}
-.logo span{color:#35d69a}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{background:transparent;color:white;border:0;padding:9px;cursor:pointer}
-main{max-width:1050px;margin:auto;padding:20px}
-.page{display:none}
-.page.active{display:block}
-.hero{background:#102b50;color:white;padding:55px 20px;text-align:center;border-radius:15px}
-.hero h1{font-size:34px}
-.hero p{line-height:1.7;color:#dce8f6}
-.btn{background:#087dca;color:white;border:0;border-radius:8px;padding:13px 18px;margin:5px;cursor:pointer}
-.green{background:#12a66d}
-.card{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 3px 14px #0000000c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-input,select,textarea{display:block;width:100%;padding:13px;margin:9px 0 16px;border:1px solid #d5dce7;border-radius:8px;font-size:15px}
-label{font-weight:bold;font-size:14px}
-h2{color:#102b50}
-.small{color:#718096;font-size:13px}
-.tag{background:#e4f5ed;color:#138458;padding:5px 10px;border-radius:20px;font-size:12px}
-.message{background:#edf3fa;padding:12px;margin:8px 0;border-radius:9px}
-footer{background:#102b50;color:white;text-align:center;padding:25px;margin-top:35px}
-#notice{display:none;position:fixed;bottom:15px;left:5%;width:90%;background:#102b50;color:white;padding:15px;border-radius:9px;z-index:10}
-@media(max-width:500px){.hero h1{font-size:27px}header{align-items:flex-start}}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#17251e}
+header{background:#102d22;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.mk{background:#d9b45b;color:#102d22;font-weight:bold;border-radius:12px;padding:12px;font-size:20px}
+.brand h1{margin:0;font-size:22px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 15px;font-weight:bold}
+nav button{background:#244637;color:white}
+nav button:hover{background:#d9b45b;color:#102d22}
+main{max-width:850px;margin:25px auto;padding:0 14px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
+h2{margin-top:0;color:#17452f}
+.hero{background:#17452f;color:white;padding:35px 22px;border-radius:16px}
+.hero h2{color:white;font-size:30px}
+label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ccd6cf;border-radius:8px;font-size:16px}
+.btn{background:#17452f;color:white;margin-top:16px;width:100%;font-size:16px}
+.btn.gold{background:#d9b45b;color:#14291e}
+.message{padding:12px;border-radius:8px;background:#fff4d6;margin-top:12px;display:none;white-space:pre-wrap}
+.small{font-size:13px;color:#68776e}
+footer{text-align:center;padding:25px 12px;color:#64736a;font-size:13px}
+footer strong{color:#17452f}
+.hidden{display:none!important}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:120px;background:#edf4ef;padding:18px;border-radius:10px}
+.stat b{display:block;font-size:25px;color:#17452f}
+.link{background:none;color:#17613d;text-decoration:underline;padding:8px}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">MISSIONS<span>.</span></div>
+ <div class="brand">
+  <div class="mk">MK</div>
+  <div><h1>MISSIONS</h1><small>Talents & opportunités</small></div>
+ </div>
  <nav>
   <button onclick="showPage('home')">Accueil</button>
   <button onclick="showPage('missions')">Missions</button>
@@ -49,143 +53,91 @@ footer{background:#102b50;color:white;text-align:center;padding:25px;margin-top:
 </header>
 
 <main>
+ <section id="home" class="page">
+  <div class="hero">
+   <h2>Les talents rencontrent les opportunités.</h2>
+   <p>Missions vous aide à mettre en relation les personnes qui proposent un travail et celles qui possèdent les compétences pour le réaliser.</p>
+   <button class="btn gold" onclick="showPage('missions')">Découvrir les missions</button>
+  </div>
+  <div class="card">
+   <h2>Bienvenue sur MISSIONS</h2>
+   <p>Une plateforme pour découvrir des opportunités et valoriser les compétences.</p>
+  </div>
+ </section>
 
-<section id="home" class="page active">
- <div class="hero">
-  <h1>Les talents rencontrent les opportunités.</h1>
-  <p>Découvrez des missions, trouvez des clients et développez vos compétences.</p>
-  <button class="btn green" onclick="showPage('missions')">Trouver une mission</button>
-  <button class="btn" onclick="showPage('publish')">Publier une mission</button>
- </div>
- <h2>Bienvenue sur notre plateforme</h2>
- <div class="grid">
-  <div class="card"><h3>Travailleurs</h3><p>Découvrez des missions et proposez vos compétences.</p></div>
-  <div class="card"><h3>Clients</h3><p>Publiez vos besoins et trouvez des talents.</p></div>
-  <div class="card"><h3>Communication</h3><p>Échangez et suivez vos projets.</p></div>
- </div>
-</section>
+ <section id="missions" class="page hidden">
+  <div class="card"><h2>Missions disponibles</h2><p>Les missions seront affichées ici lorsque leur publication sera reliée à la base de données.</p></div>
+ </section>
 
-<section id="register" class="page">
- <div class="card">
-  <h2>Créer un compte</h2>
-  <form id="registerForm">
-   <label>Nom complet</label>
-   <input id="regName" required placeholder="Votre nom">
-   <label>Adresse e-mail</label>
-   <input id="regEmail" type="email" required placeholder="exemple@email.com">
-   <label>Mot de passe</label>
-   <input id="regPassword" type="password" required minlength="6">
-   <label>Votre profil</label>
-   <select id="regRole">
-    <option value="worker">Travailleur</option>
-    <option value="client">Client</option>
-   </select>
-   <button class="btn green" type="submit">Créer mon compte</button>
-  </form>
-  <p>Déjà inscrit ? <button class="btn" onclick="showPage('login')">Se connecter</button></p>
- </div>
-</section>
+ <section id="publish" class="page hidden">
+  <div class="card"><h2>Publier une mission</h2><p>Cette fonction sera activée avec la prochaine étape de connexion de la plateforme à Supabase.</p></div>
+ </section>
 
-<section id="login" class="page">
- <div class="card">
-  <h2>Connexion</h2>
-  <form id="loginForm">
-   <label>E-mail</label>
-   <input id="loginEmail" type="email" required>
-   <label>Mot de passe</label>
-   <input id="loginPassword" type="password" required>
-   <button class="btn green" type="submit">Se connecter</button>
-  </form>
-  <button class="btn" onclick="showPage('register')">Créer un compte</button>
- </div>
-</section>
+ <section id="messages" class="page hidden">
+  <div class="card"><h2>Messages</h2><p>La messagerie sera activée dans une prochaine étape.</p></div>
+ </section>
 
-<section id="missions" class="page">
- <h2>Missions disponibles</h2>
- <div id="missionList"></div>
-</section>
+ <section id="account" class="page hidden">
+  <div id="loggedOut">
+   <div class="card">
+    <h2>Connexion</h2>
+    <form id="loginForm">
+     <label for="loginEmail">Adresse e-mail</label>
+     <input id="loginEmail" type="email" autocomplete="email" required>
+     <label for="loginPassword">Mot de passe</label>
+     <input id="loginPassword" type="password" autocomplete="current-password" required>
+     <button class="btn" id="loginButton" type="submit">Se connecter</button>
+    </form>
+    <div id="loginMessage" class="message"></div>
+    <p>Tu n'as pas encore de compte ? <button class="link" onclick="toggleForms('signup')">Créer un compte</button></p>
+   </div>
 
-<section id="publish" class="page">
- <div class="card">
-  <h2>Publier une mission</h2>
-  <form id="missionForm">
-   <label>Titre</label>
-   <input id="missionTitle" required>
-   <label>Description</label>
-   <textarea id="missionDescription" required></textarea>
-   <label>Catégorie</label>
-   <select id="missionCategory">
-    <option>Informatique</option>
-    <option>Design</option>
-    <option>Communication</option>
-    <option>Traduction</option>
-    <option>Formation</option>
-    <option>Autre</option>
-   </select>
-   <label>Budget en FCFA</label>
-   <input id="missionBudget" type="number" min="0" required>
-   <button class="btn green" type="submit">Publier</button>
-  </form>
- </div>
-</section>
+   <div class="card hidden" id="signupCard">
+    <h2>Créer un compte</h2>
+    <form id="signupForm">
+     <label for="fullName">Nom complet</label>
+     <input id="fullName" type="text" autocomplete="name" required>
+     <label for="signupEmail">Adresse e-mail</label>
+     <input id="signupEmail" type="email" autocomplete="email" required>
+     <label for="signupPassword">Mot de passe</label>
+     <input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required>
+     <label for="role">Ton profil</label>
+     <select id="role" required>
+      <option value="worker">Travailleur</option>
+      <option value="client">Client</option>
+     </select>
+     <button class="btn" id="signupButton" type="submit">Créer mon compte</button>
+    </form>
+    <div id="signupMessage" class="message"></div>
+    <p>Tu as déjà un compte ? <button class="link" onclick="toggleForms('login')">Se connecter</button></p>
+   </div>
+  </div>
 
-<section id="dashboard" class="page">
- <h2>Mon tableau de bord</h2>
- <div class="card">
-  <h3 id="welcomeName">Bienvenue</h3>
-  <p id="welcomeRole"></p>
-  <p>Suivez vos activités sur la plateforme.</p>
- </div>
- <div class="grid">
-  <div class="card"><h3>Missions</h3><p id="totalMissions">0</p></div>
-  <div class="card"><h3>Candidatures</h3><p id="totalApplications">0</p></div>
- </div>
-</section>
-
-<section id="messages" class="page">
- <div class="card">
-  <h2>Messagerie</h2>
-  <p class="small">Messagerie de démonstration pour le moment.</p>
-  <div id="messageList"></div>
-  <form id="messageForm">
-   <input id="messageText" placeholder="Écrire un message..." required>
-   <button class="btn green" type="submit">Envoyer</button>
-  </form>
- </div>
-</section>
-
-<section id="account" class="page">
- <div class="card">
-  <h2>Mon compte</h2>
-  <div id="accountInfo">Connectez-vous pour consulter votre compte.</div>
-  <button class="btn green" onclick="showPage('register')">Inscription</button>
-  <button class="btn" onclick="showPage('login')">Connexion</button>
-  <button class="btn" onclick="logout()">Déconnexion</button>
- </div>
-</section>
-
-<section id="payments" class="page">
- <h2>Moyens de paiement</h2>
- <div class="grid">
-  <div class="card"><h3>Orange Money</h3><p>Intégration à venir.</p></div>
-  <div class="card"><h3>Moov Money</h3><p>Intégration à venir.</p></div>
-  <div class="card"><h3>Wave</h3><p>Intégration à venir.</p></div>
- </div>
- <p class="small">Les transactions réelles nécessitent des intégrations officielles sécurisées.</p>
-</section>
-
+  <div id="loggedIn" class="hidden">
+   <div class="card">
+    <h2>Mon tableau de bord</h2>
+    <p id="welcome"></p>
+    <p id="profileRole"></p>
+    <div class="stats">
+     <div class="stat"><b>0</b>Missions</div>
+     <div class="stat"><b>0</b>Candidatures</div>
+    </div>
+    <button class="btn" onclick="logout()">Se déconnecter</button>
+    <div id="profileMessage" class="message"></div>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer>
- <p>PLATEFORME MISSIONS</p>
- <p>Connecter les talents aux opportunités.</p>
- <p>© 2026</p>
+ <strong>MISSIONS</strong><br>
+ Fondé et créé par <strong>Mohamed Ould Khalid Kounta</strong><br>
+ Signature du créateur : <strong>MK</strong><br>
+ © 2026 MISSIONS — Tous droits réservés.
 </footer>
 
-<div id="notice"></div>
-
 <script>
-/* CONFIGURATION SUPABASE */
+// 1. CONFIGURATION SUPABASE
 const SUPABASE_URL = "https://wmzybudadfukgwaokbah.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hBW7J_T2qZ7MLscNg8yh8w_YTAyDaUj";
 
@@ -194,309 +146,158 @@ const supabaseClient = window.supabase.createClient(
  SUPABASE_PUBLISHABLE_KEY
 );
 
-/* DONNEES */
-let currentUser = null;
-let currentProfile = null;
-let missions = JSON.parse(localStorage.getItem("missions") || "[]");
-let applications = JSON.parse(localStorage.getItem("applications") || "[]");
-let messages = JSON.parse(localStorage.getItem("messages") || "[]");
-
-function saveData(){
- localStorage.setItem("missions",JSON.stringify(missions));
- localStorage.setItem("applications",JSON.stringify(applications));
- localStorage.setItem("messages",JSON.stringify(messages));
+// 2. NAVIGATION
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+}
+function toggleForms(which){
+ document.getElementById("signupCard").classList.toggle("hidden",which!=="signup");
+}
+function showMessage(id,text){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ el.style.display="block";
+}
+function hideMessage(id){
+ const el=document.getElementById(id);
+ el.textContent="";
+ el.style.display="none";
 }
 
-function notify(text){
- const box=document.getElementById("notice");
- box.textContent=text;
- box.style.display="block";
- setTimeout(()=>box.style.display="none",3500);
-}
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);
- if(page) page.classList.add("active");
- if(id==="missions") displayMissions();
- if(id==="dashboard") updateDashboard();
- if(id==="account") updateAccount();
- if(id==="messages") displayMessages();
- window.scrollTo(0,0);
-}
-
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
-}
-
-/* PROFIL SUPABASE */
+// 3. AFFICHAGE DU COMPTE
 async function loadProfile(user){
+ document.getElementById("loggedOut").classList.add("hidden");
+ document.getElementById("loggedIn").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Bienvenue "+(user.user_metadata?.full_name || user.email);
+ document.getElementById("profileRole").textContent="Chargement de ton profil...";
+
  const {data,error}=await supabaseClient
   .from("profiles")
-  .select("user_id,full_name,role")
+  .select("full_name, role")
   .eq("user_id",user.id)
   .maybeSingle();
 
  if(error){
-  console.error(error);
-  notify("Erreur lors du chargement du profil.");
-  return null;
- }
-
- if(data) return data;
-
- const newProfile={
-  user_id:user.id,
-  full_name:user.user_metadata?.full_name || user.email,
-  role:user.user_metadata?.role || "worker"
- };
-
- const {data:created,error:createError}=await supabaseClient
-  .from("profiles")
-  .insert(newProfile)
-  .select("user_id,full_name,role")
-  .single();
-
- if(createError){
-  console.error(createError);
-  notify("Profil non enregistré. Vérifiez les règles Supabase.");
-  return null;
- }
-
- return created;
-}
-
-/* INSCRIPTION */
-document.getElementById("registerForm").addEventListener("submit",async function(e){
- e.preventDefault();
-
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim();
- const password=document.getElementById("regPassword").value;
- const role=document.getElementById("regRole").value;
-
- const {data,error}=await supabaseClient.auth.signUp({
-  email:email,
-  password:password,
-  options:{
-   data:{
-    full_name:name,
-    role:role
-   }
-  }
- });
-
- if(error){
-  notify("Inscription impossible : "+error.message);
+  document.getElementById("profileRole").textContent="Profil : "+error.message;
   return;
  }
 
- if(data.session && data.user){
-  currentUser=data.user;
-  currentProfile=await loadProfile(data.user);
-  notify("Compte créé avec succès !");
-  showPage("dashboard");
- }else{
-  notify("Compte créé ! Vérifiez votre e-mail pour confirmer l'inscription, puis connectez-vous.");
-  showPage("login");
+ if(data){
+  document.getElementById("welcome").textContent="Bienvenue "+data.full_name;
+  document.getElementById("profileRole").textContent=data.role==="worker"?"Espace travailleur":"Espace client";
+  return;
  }
 
- this.reset();
+ const name=user.user_metadata?.full_name || user.email;
+ const role=user.user_metadata?.role || "worker";
+
+ const {error:insertError}=await supabaseClient
+  .from("profiles")
+  .insert({user_id:user.id,full_name:name,role:role});
+
+ if(insertError){
+  document.getElementById("profileRole").textContent="Compte connecté. Profil à enregistrer : "+insertError.message;
+ }else{
+  document.getElementById("profileRole").textContent=role==="worker"?"Espace travailleur":"Espace client";
+ }
+}
+
+// 4. INSCRIPTION
+document.getElementById("signupForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ hideMessage("signupMessage");
+
+ const button=document.getElementById("signupButton");
+ button.disabled=true;
+ button.textContent="Création en cours...";
+
+ const name=document.getElementById("fullName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ const role=document.getElementById("role").value;
+
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({
+   email,password,
+   options:{data:{full_name:name,role:role}}
+  });
+  if(error) throw error;
+
+  if(data.session && data.user){
+   await loadProfile(data.user);
+   showMessage("signupMessage","Compte créé avec succès !");
+  }else{
+   showMessage("signupMessage","Compte créé ! Vérifie ta boîte e-mail et confirme ton adresse, puis connecte-toi.");
+  }
+ }catch(error){
+  showMessage("signupMessage","Erreur : "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Créer mon compte";
+ }
 });
 
-/* CONNEXION */
-document.getElementById("loginForm").addEventListener("submit",async function(e){
- e.preventDefault();
+// 5. CONNEXION
+document.getElementById("loginForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ hideMessage("loginMessage");
+
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
+ button.textContent="Connexion en cours...";
 
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
 
- const {data,error}=await supabaseClient.auth.signInWithPassword({
-  email:email,
-  password:password
- });
-
- if(error){
-  notify("Connexion impossible : "+error.message);
-  return;
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error) throw error;
+  await loadProfile(data.user);
+  showMessage("profileMessage","Connexion réussie !");
+ }catch(error){
+  showMessage("loginMessage","Connexion impossible : "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Se connecter";
  }
-
- currentUser=data.user;
- currentProfile=await loadProfile(data.user);
- notify("Connexion réussie !");
- showPage("dashboard");
- this.reset();
 });
 
-/* DECONNEXION */
+// 6. DÉCONNEXION
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
  if(error){
-  notify("Erreur de déconnexion.");
+  showMessage("profileMessage","Erreur : "+error.message);
   return;
  }
- currentUser=null;
- currentProfile=null;
- notify("Déconnexion effectuée.");
- showPage("home");
+ document.getElementById("loggedIn").classList.add("hidden");
+ document.getElementById("loggedOut").classList.remove("hidden");
+ document.getElementById("loginForm").reset();
+ toggleForms("login");
+ showPage("account");
 }
 
-/* COMPTE */
-function updateAccount(){
- const box=document.getElementById("accountInfo");
-
- if(currentUser){
-  const name=currentProfile?.full_name || currentUser.email;
-  const role=currentProfile?.role || "worker";
-  box.innerHTML="<h3>"+escapeHTML(name)+"</h3><p>"+escapeHTML(currentUser.email)+"</p><p>Profil : "+(role==="client"?"Client":"Travailleur")+"</p>";
- }else{
-  box.textContent="Vous n'êtes pas connecté.";
- }
-}
-
-/* TABLEAU DE BORD */
-function updateDashboard(){
- document.getElementById("welcomeName").textContent=
- currentUser?"Bienvenue "+(currentProfile?.full_name || currentUser.email):"Bienvenue";
-
- document.getElementById("welcomeRole").textContent=
- currentProfile?(currentProfile.role==="client"?"Espace client":"Espace travailleur"):"Mode visiteur";
-
- document.getElementById("totalMissions").textContent=missions.length;
- document.getElementById("totalApplications").textContent=applications.length;
-}
-
-/* PUBLICATION DEMONSTRATION */
-document.getElementById("missionForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- if(!currentUser || currentProfile?.role!=="client"){
-  notify("Connectez-vous avec un compte client pour publier.");
-  return;
- }
-
- const mission={
-  id:Date.now(),
-  title:document.getElementById("missionTitle").value,
-  description:document.getElementById("missionDescription").value,
-  category:document.getElementById("missionCategory").value,
-  budget:document.getElementById("missionBudget").value,
-  author:currentProfile.full_name
- };
-
- missions.unshift(mission);
- saveData();
- this.reset();
- notify("Mission enregistrée sur cet appareil.");
- showPage("missions");
-});
-
-/* AFFICHAGE MISSIONS */
-function displayMissions(){
- const list=document.getElementById("missionList");
-
- if(missions.length===0){
-  list.innerHTML="<div class='card'><h3>Aucune mission pour le moment</h3><p>Les nouvelles missions apparaîtront ici.</p></div>";
-  return;
- }
-
- list.innerHTML=missions.map(m=>`
-  <div class="card">
-   <span class="tag">${escapeHTML(m.category)}</span>
-   <h3>${escapeHTML(m.title)}</h3>
-   <p>${escapeHTML(m.description)}</p>
-   <p><strong>Budget :</strong> ${escapeHTML(m.budget)} FCFA</p>
-   <p class="small">Publié par : ${escapeHTML(m.author)}</p>
-   <button class="btn green" onclick="applyMission(${Number(m.id)})">Postuler</button>
-  </div>
- `).join("");
-}
-
-/* CANDIDATURES DEMONSTRATION */
-function applyMission(id){
- if(!currentUser || currentProfile?.role!=="worker"){
-  notify("Connectez-vous avec un compte travailleur.");
-  return;
- }
-
- if(applications.some(a=>a.missionId===id && a.userId===currentUser.id)){
-  notify("Vous avez déjà postulé.");
-  return;
- }
-
- applications.push({
-  missionId:id,
-  userId:currentUser.id,
-  name:currentProfile.full_name
- });
-
- saveData();
- updateDashboard();
- notify("Candidature enregistrée sur cet appareil.");
-}
-
-/* MESSAGES DEMONSTRATION */
-document.getElementById("messageForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- if(!currentUser){
-  notify("Connectez-vous pour envoyer un message.");
-  return;
- }
-
- const input=document.getElementById("messageText");
-
- messages.push({
-  name:currentProfile?.full_name || currentUser.email,
-  text:input.value,
-  date:new Date().toLocaleString("fr-FR")
- });
-
- saveData();
- input.value="";
- displayMessages();
- notify("Message enregistré sur cet appareil.");
-});
-
-function displayMessages(){
- const list=document.getElementById("messageList");
-
- if(messages.length===0){
-  list.innerHTML="<p class='small'>Aucun message pour le moment.</p>";
-  return;
- }
-
- list.innerHTML=messages.map(m=>`
-  <div class="message">
-   <strong>${escapeHTML(m.name)}</strong>
-   <p>${escapeHTML(m.text)}</p>
-   <small>${escapeHTML(m.date)}</small>
-  </div>
- `).join("");
-}
-
-/* RESTAURER LA SESSION */
-async function initializeApp(){
+// 7. RESTAURATION DE LA SESSION
+async function startApp(){
  const {data,error}=await supabaseClient.auth.getSession();
-
  if(error){
-  notify("Impossible de vérifier la connexion.");
+  console.error(error);
   return;
  }
-
  if(data.session){
-  currentUser=data.session.user;
-  currentProfile=await loadProfile(currentUser);
+  await loadProfile(data.session.user);
  }
-
- displayMissions();
- updateAccount();
 }
+startApp();
 
-initializeApp();
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  document.getElementById("loggedIn").classList.add("hidden");
+  document.getElementById("loggedOut").classList.remove("hidden");
+ }
+});
 </script>
 </body>
 </html>
+
 
