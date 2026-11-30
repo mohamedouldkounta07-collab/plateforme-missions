@@ -69,9 +69,41 @@ footer strong{color:#17452f}
   <div class="card"><h2>Missions disponibles</h2><p>Les missions seront affichées ici lorsque leur publication sera reliée à la base de données.</p></div>
  </section>
 
- <section id="publish" class="page hidden">
-  <div class="card"><h2>Publier une mission</h2><p>Cette fonction sera activée avec la prochaine étape de connexion de la plateforme à Supabase.</p></div>
- </section>
+ <section id="missions" class="page hidden">
+ <div class="card">
+  <h2>Missions disponibles</h2>
+  <div id="missionsList">
+   <p>Chargement des missions...</p>
+  </div>
+ </div>
+</section>
+
+<section id="publish" class="page hidden">
+ <div class="card">
+  <h2>Publier une mission</h2>
+  <form id="missionForm">
+   <label for="missionTitle">Titre de la mission</label>
+   <input id="missionTitle" type="text" required>
+
+   <label for="missionDescription">Description</label>
+   <input id="missionDescription" type="text" required>
+
+   <label for="missionCategory">Catégorie</label>
+   <input id="missionCategory" type="text" placeholder="Ex : Informatique, livraison..." >
+
+   <label for="missionLocation">Lieu</label>
+   <input id="missionLocation" type="text" placeholder="Ex : Bamako">
+
+   <label for="missionBudget">Budget</label>
+   <input id="missionBudget" type="number" min="0" step="1">
+
+   <button class="btn" id="missionButton" type="submit">
+    Publier ma mission
+   </button>
+  </form>
+  <div id="missionMessage" class="message"></div>
+ </div>
+</section>
 
  <section id="messages" class="page hidden">
   <div class="card"><h2>Messages</h2><p>La messagerie sera activée dans une prochaine étape.</p></div>
