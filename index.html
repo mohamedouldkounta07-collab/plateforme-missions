@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme Missions</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fa;
+ color:#17243a;
+}
+header{
+ background:#102b50;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#35d69a}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{
+ background:transparent;
+ color:white;
+ border:0;
+ padding:9px;
+ cursor:pointer;
+}
+main{max-width:1050px;margin:auto;padding:20px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ background:#102b50;
+ color:white;
+ padding:55px 20px;
+ text-align:center;
+ border-radius:15px;
+}
+.hero h1{font-size:34px}
+.hero p{line-height:1.7;color:#dce8f6}
+.btn{
+ background:#087dca;
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:13px 18px;
+ margin:5px;
+ cursor:pointer;
+}
+.green{background:#12a66d}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ margin:15px 0;
+ box-shadow:0 3px 14px #0000000c;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+input,select,textarea{
+ display:block;
+ width:100%;
+ padding:13px;
+ margin:9px 0 16px;
+ border:1px solid #d5dce7;
+ border-radius:8px;
+ font-size:15px;
+}
+label{font-weight:bold;font-size:14px}
+h2{color:#102b50}
+.small{color:#718096;font-size:13px}
+.tag{
+ background:#e4f5ed;
+ color:#138458;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:12px;
+}
+.message{
+ background:#edf3fa;
+ padding:12px;
+ margin:8px 0;
+ border-radius:9px;
+}
+footer{
+ background:#102b50;
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:35px;
+}
+@media(max-width:500px){
+ .hero h1{font-size:27px}
+ header{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MISSIONS<span>.</span></div>
+ <nav>
+  <button onclick="showPage('home')">Accueil</button>
+  <button onclick="showPage('missions')">Missions</button>
+  <button onclick="showPage('publish')">Publier</button>
+  <button onclick="showPage('messages')">Messages</button>
+  <button onclick="showPage('account')">Compte</button>
+ </nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <h1>Les talents rencontrent les opportunités.</h1>
+  <p>Découvrez des missions, trouvez des clients et développez vos compétences.</p>
+  <button class="btn green" onclick="showPage('missions')">Trouver une mission</button>
+  <button class="btn" onclick="showPage('publish')">Publier une mission</button>
+ </div>
+
+ <h2>Bienvenue sur notre plateforme</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Travailleurs</h3>
+   <p>Découvrez des missions et proposez vos compétences.</p>
+  </div>
+  <div class="card">
+   <h3>Clients</h3>
+   <p>Publiez vos besoins et trouvez des talents.</p>
+  </div>
+  <div class="card">
+   <h3>Communication</h3>
+   <p>Échangez et suivez vos projets.</p>
+  </div>
+ </div>
+</section>
+
+<section id="register" class="page">
+ <div class="card">
+  <h2>Créer un compte</h2>
+  <form id="registerForm">
+   <label>Nom complet</label>
+   <input id="regName" required placeholder="Votre nom">
+   <label>Adresse e-mail</label>
+   <input id="regEmail" type="email" required placeholder="exemple@email.com">
+   <label>Mot de passe</label>
+   <input id="regPassword" type="password" required minlength="6">
+   <label>Votre profil</label>
+   <select id="regRole">
+    <option value="worker">Travailleur</option>
+    <option value="client">Client</option>
+   </select>
+   <button class="btn green" type="submit">Créer mon compte</button>
+  </form>
+  <p>Déjà inscrit ? <button class="btn" onclick="showPage('login')">Se connecter</button></p>
+ </div>
+</section>
+
+<section id="login" class="page">
+ <div class="card">
+  <h2>Connexion</h2>
+  <form id="loginForm">
+   <label>E-mail</label>
+   <input id="loginEmail" type="email" required>
+   <label>Mot de passe</label>
+   <input id="loginPassword" type="password" required>
+   <button class="btn green" type="submit">Se connecter</button>
+  </form>
+  <button class="btn" onclick="showPage('register')">Créer un compte</button>
+ </div>
+</section>
+
+<section id="missions" class="page">
+ <h2>Missions disponibles</h2>
+ <div id="missionList"></div>
+</section>
+
+<section id="publish" class="page">
+ <div class="card">
+  <h2>Publier une mission</h2>
+  <form id="missionForm">
+   <label>Titre</label>
+   <input id="missionTitle" required>
+   <label>Description</label>
+   <textarea id="missionDescription" required></textarea>
+   <label>Catégorie</label>
+   <select id="missionCategory">
+    <option>Informatique</option>
+    <option>Design</option>
+    <option>Communication</option>
+    <option>Traduction</option>
+    <option>Formation</option>
+    <option>Autre</option>
+   </select>
+   <label>Budget en FCFA</label>
+   <input id="missionBudget" type="number" min="0" required>
+   <button class="btn green" type="submit">Publier</button>
+  </form>
+ </div>
+</section>
+
+<section id="dashboard" class="page">
+ <h2>Mon tableau de bord</h2>
+ <div class="card">
+  <h3 id="welcomeName">Bienvenue</h3>
+  <p id="welcomeRole"></p>
+  <p>Suivez vos activités sur la plateforme.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Missions</h3><p id="totalMissions">0</p></div>
+  <div class="card"><h3>Candidatures</h3><p id="totalApplications">0</p></div>
+ </div>
+</section>
+
+<section id="messages" class="page">
+ <div class="card">
+  <h2>Messagerie</h2>
+  <p class="small">Espace de démonstration des messages.</p>
+  <div id="messageList"></div>
+  <form id="messageForm">
+   <input id="messageText" placeholder="Écrire un message..." required>
+   <button class="btn green" type="submit">Envoyer</button>
+  </form>
+ </div>
+</section>
+
+<section id="account" class="page">
+ <div class="card">
+  <h2>Mon compte</h2>
+  <div id="accountInfo">Connectez-vous pour consulter votre compte.</div>
+  <button class="btn green" onclick="showPage('register')">Inscription</button>
+  <button class="btn" onclick="showPage('login')">Connexion</button>
+  <button class="btn" onclick="logout()">Déconnexion</button>
+ </div>
+</section>
+
+<section id="payments" class="page">
+ <h2>Moyens de paiement</h2>
+ <div class="grid">
+  <div class="card"><h3>Orange Money</h3><p>Intégration à venir.</p></div>
+  <div class="card"><h3>Moov Money</h3><p>Intégration à venir.</p></div>
+  <div class="card"><h3>Wave</h3><p>Intégration à venir.</p></div>
+ </div>
+ <p class="small">Les transactions réelles nécessitent des intégrations officielles sécurisées.</p>
+</section>
+
+</main>
+
+<footer>
+ <p>PLATEFORME MISSIONS</p>
+ <p>Connecter les talents aux opportunités.</p>
+ <p>© 2026</p>
+</footer>
+
+<div id="notice"></div>
+
+<script>
+
+// DONNEES DE DEMONSTRATION
+let currentUser = JSON.parse(localStorage.getItem("missionUser") || "null");
+let missions = JSON.parse(localStorage.getItem("missions") || "[]");
+let applications = JSON.parse(localStorage.getItem("applications") || "[]");
+let messages = JSON.parse(localStorage.getItem("messages") || "[]");
+
+function saveData(){
+ localStorage.setItem("missionUser",JSON.stringify(currentUser));
+ localStorage.setItem("missions",JSON.stringify(missions));
+ localStorage.setItem("applications",JSON.stringify(applications));
+ localStorage.setItem("messages",JSON.stringify(messages));
+}
+
+function notify(text){
+ const box=document.getElementById("notice");
+ box.textContent=text;
+ box.style.display="block";
+ setTimeout(()=>box.style.display="none",3000);
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page) page.classList.add("active");
+ if(id==="missions") displayMissions();
+ if(id==="dashboard") updateDashboard();
+ if(id==="account") updateAccount();
+ if(id==="messages") displayMessages();
+ window.scrollTo(0,0);
+}
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ currentUser={
+  name:document.getElementById("regName").value,
+  email:document.getElementById("regEmail").value,
+  password:document.getElementById("regPassword").value,
+  role:document.getElementById("regRole").value
+ };
+
+ saveData();
+ notify("Compte de démonstration créé !");
+ showPage("dashboard");
+});
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("loginEmail").value;
+ const password=document.getElementById("loginPassword").value;
+
+ if(currentUser && currentUser.email===email && currentUser.password===password){
+  notify("Connexion réussie !");
+  showPage("dashboard");
+ }else{
+  notify("Identifiants incorrects ou compte non disponible sur cet appareil.");
+ }
+});
+
+function logout(){
+ currentUser=null;
+ saveData();
+ notify("Déconnexion effectuée.");
+ showPage("home");
+}
+
+function updateAccount(){
+ const box=document.getElementById("accountInfo");
+ if(currentUser){
+  box.innerHTML="<h3>"+escapeHTML(currentUser.name)+"</h3><p>"+escapeHTML(currentUser.email)+"</p><p>Profil : "+(currentUser.role==="client"?"Client":"Travailleur")+"</p>";
+ }else{
+  box.textContent="Vous n'êtes pas connecté.";
+ }
+}
+
+function updateDashboard(){
+ document.getElementById("welcomeName").textContent=
+ currentUser?"Bienvenue "+currentUser.name:"Bienvenue";
+ document.getElementById("welcomeRole").textContent=
+ currentUser?(currentUser.role==="client"?"Espace client":"Espace travailleur"):"Mode visiteur";
+ document.getElementById("totalMissions").textContent=missions.length;
+ document.getElementById("totalApplications").textContent=applications.length;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+// PUBLICATION DES MISSIONS
+document.getElementById("missionForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!currentUser || currentUser.role!=="client"){
+  notify("Connectez-vous avec un compte client pour publier.");
+  return;
+ }
+
+ const mission={
+  id:Date.now(),
+  title:document.getElementById("missionTitle").value,
+  description:document.getElementById("missionDescription").value,
+  category:document.getElementById("missionCategory").value,
+  budget:document.getElementById("missionBudget").value,
+  author:currentUser.name
+ };
+
+ missions.unshift(mission);
+ saveData();
+ this.reset();
+ notify("Mission publiée !");
+ showPage("missions");
+});
+
+// AFFICHAGE DES MISSIONS
+function displayMissions(){
+ const list=document.getElementById("missionList");
+
+ if(missions.length===0){
+  list.innerHTML="<div class='card'><h3>Aucune mission pour le moment</h3><p>Les nouvelles missions apparaîtront ici.</p></div>";
+  return;
+ }
+
+ list.innerHTML=missions.map(m=>`
+  <div class="card">
+   <span class="tag">${escapeHTML(m.category)}</span>
+   <h3>${escapeHTML(m.title)}</h3>
+   <p>${escapeHTML(m.description)}</p>
+   <p><strong>Budget :</strong> ${escapeHTML(m.budget)} FCFA</p>
+   <p class="small">Publié par : ${escapeHTML(m.author)}</p>
+   <button class="btn green" onclick="applyMission(${m.id})">Postuler</button>
+  </div>
+ `).join("");
+}
+
+// CANDIDATURES
+function applyMission(id){
+ if(!currentUser || currentUser.role!=="worker"){
+  notify("Connectez-vous avec un compte travailleur.");
+  return;
+ }
+
+ if(applications.some(a=>a.missionId===id && a.email===currentUser.email)){
+  notify("Vous avez déjà postulé à cette mission.");
+  return;
+ }
+
+ applications.push({
+  missionId:id,
+  email:currentUser.email,
+  name:currentUser.name
+ });
+
+ saveData();
+ updateDashboard();
+ notify("Candidature enregistrée !");
+}
+
+// MESSAGERIE DE DEMONSTRATION
+document.getElementById("messageForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!currentUser){
+  notify("Connectez-vous pour envoyer un message.");
+  return;
+ }
+
+ const input=document.getElementById("messageText");
+
+ messages.push({
+  name:currentUser.name,
+  email:currentUser.email,
+  text:input.value,
+  date:new Date().toLocaleString("fr-FR")
+ });
+
+ saveData();
+ input.value="";
+ displayMessages();
+ notify("Message enregistré sur cet appareil.");
+});
+
+function displayMessages(){
+ const list=document.getElementById("messageList");
+
+ if(messages.length===0){
+  list.innerHTML="<p class='small'>Aucun message pour le moment.</p>";
+  return;
+ }
+
+ list.innerHTML=messages.map(m=>`
+  <div class="message">
+   <strong>${escapeHTML(m.name)}</strong>
+   <p>${escapeHTML(m.text)}</p>
+   <small>${escapeHTML(m.date)}</small>
+  </div>
+ `).join("");
+}
+
+// INITIALISATION
+displayMissions();
+updateAccount();
+</script>
+</body>
+</html>
