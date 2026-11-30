@@ -380,39 +380,58 @@ async function loadMissions(){
  data.forEach(mission => {
   const card = document.createElement("div");
   card.className = "card";
+
   const title = document.createElement("h3");
   title.textContent = mission.title;
+
   const description = document.createElement("p");
   description.textContent = mission.description;
+
   const details = document.createElement("p");
-  details.textContent = [mission.category,mission.location,mission.budget !== null ? "Budget : " + mission.budget : ""].filter(Boolean).join(" • ");
-  card.append(title,description,details);
-  list.appendChild(card);
- });const applyButton = document.createElement("button");
-applyButton.textContent = "Postuler";
-applyButton.className = "btn";
+  details.textContent = [
+    mission.category,
+    mission.location,
+    mission.budget !== null ? "Budget : " + mission.budget : ""
+  ].filter(Boolean).join(" • ");
 
-applyButton.addEventListener("click", async function(){
-  const {data:{user}} = await supabaseClient.auth.getUser();
+  card.append(title, description, details);
 
-  if(!user){
-    alert("Connecte-toi pour postuler.");
-    return;
-  }
+  const applyButton = document.createElement("button");
+  applyButton.textContent = "Postuler";
+  applyButton.className = "btn";
 
-  if(user.id === mission.client_id){
-    alert("Tu ne peux pas postuler à ta propre mission.");
-    return;
-  }
+  applyButton.addEventListener("click", async function(){
+    const {data:{user}} = await supabaseClient.auth.getUser();
 
-  const message = prompt("Écris ton message de candidature :");
-  if(!message || !message.trim()) return;
+    if(!user){
+      alert("Connecte-toi pour postuler.");
+      return;
+    }
 
-  const {error} = await supabaseClient.from("applications").insert({
-    mission_id: mission.id,
-    worker_id: user.id,
-    message: message.trim()
+    if(user.id === mission.client_id){
+      alert("Tu ne peux pas postuler à ta propre mission.");
+      return;
+    }
+
+    const message = prompt("Écris ton message de candidature :");
+    if(!message || !message.trim()) return;
+
+    const {error} = await supabaseClient.from("applications").insert({
+      mission_id: mission.id,
+      worker_id: user.id,
+      message: message.trim()
+    });
+
+    if(error){
+      alert("Erreur : " + error.message);
+    } else {
+      alert("Candidature envoyée avec succès !");
+    }
   });
+
+  card.appendChild(applyButton);
+  list.appendChild(card);
+});
 
   if(error){
     alert("Erreur : " + error.message);
