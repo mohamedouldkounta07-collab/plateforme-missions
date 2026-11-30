@@ -182,6 +182,10 @@ const supabaseClient = window.supabase.createClient(
 function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  document.getElementById(page).classList.remove("hidden");
+
+ if(page === "missions"){
+  loadMissions();
+ }
 }
 function toggleForms(which){
  document.getElementById("signupCard").classList.toggle("hidden",which!=="signup");
