@@ -356,7 +356,7 @@ async function loadMissions(){
  const list = document.getElementById("missionsList");
  const {data,error} = await supabaseClient
   .from("missions")
-  .select("title, description, category, location, budget, created_at")
+  .select("id, client_id, title, description, category, location, budget, created_at")
   .eq("status","open")
   .order("created_at",{ascending:false});
 
@@ -383,7 +383,40 @@ async function loadMissions(){
   details.textContent = [mission.category,mission.location,mission.budget !== null ? "Budget : " + mission.budget : ""].filter(Boolean).join(" • ");
   card.append(title,description,details);
   list.appendChild(card);
- });
+ });const applyButton = document.createElement("button");
+applyButton.textContent = "Postuler";
+applyButton.className = "btn";
+
+applyButton.addEventListener("click", async function(){
+  const {data:{user}} = await supabaseClient.auth.getUser();
+
+  if(!user){
+    alert("Connecte-toi pour postuler.");
+    return;
+  }
+
+  if(user.id === mission.client_id){
+    alert("Tu ne peux pas postuler à ta propre mission.");
+    return;
+  }
+
+  const message = prompt("Écris ton message de candidature :");
+  if(!message || !message.trim()) return;
+
+  const {error} = await supabaseClient.from("applications").insert({
+    mission_id: mission.id,
+    worker_id: user.id,
+    message: message.trim()
+  });
+
+  if(error){
+    alert("Erreur : " + error.message);
+  } else {
+    alert("Candidature envoyée avec succès !");
+  }
+});
+
+card.appendChild(applyButton);
 }
 // 7. RESTAURATION DE LA SESSION
 async function startApp(){
