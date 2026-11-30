@@ -308,7 +308,79 @@ async function logout(){
  toggleForms("login");
  showPage("account");
 }
+// 7. PUBLICATION ET AFFICHAGE DES MISSIONS
 
+document.getElementById("missionForm").addEventListener("submit", async function(event){
+ event.preventDefault();
+
+ const message = document.getElementById("missionMessage");
+ const button = document.getElementById("missionButton");
+
+ button.disabled = true;
+ button.textContent = "Publication en cours...";
+
+ try {
+  const {data:{user},error:userError} = await supabaseClient.auth.getUser();
+  if(userError || !user) throw new Error("Connecte-toi avant de publier une mission.");
+
+  const {error} = await supabaseClient.from("missions").insert({
+   client_id: user.id,
+   title: document.getElementById("missionTitle").value.trim(),
+   description: document.getElementById("missionDescription").value.trim(),
+   category: document.getElementById("missionCategory").value.trim() || null,
+   location: document.getElementById("missionLocation").value.trim() || null,
+   budget: document.getElementById("missionBudget").value ? Number(document.getElementById("missionBudget").value) : null
+  });
+
+  if(error) throw error;
+
+  message.textContent = "Mission publiée avec succès !";
+  message.style.display = "block";
+  document.getElementById("missionForm").reset();
+  loadMissions();
+
+ } catch(error) {
+  message.textContent = "Erreur : " + error.message;
+  message.style.display = "block";
+ } finally {
+  button.disabled = false;
+  button.textContent = "Publier ma mission";
+ }
+});
+
+async function loadMissions(){
+ const list = document.getElementById("missionsList");
+ const {data,error} = await supabaseClient
+  .from("missions")
+  .select("title, description, category, location, budget, created_at")
+  .eq("status","open")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent = "Erreur de chargement : " + error.message;
+  return;
+ }
+
+ list.innerHTML = "";
+
+ if(!data.length){
+  list.textContent = "Aucune mission disponible pour le moment.";
+  return;
+ }
+
+ data.forEach(mission => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const title = document.createElement("h3");
+  title.textContent = mission.title;
+  const description = document.createElement("p");
+  description.textContent = mission.description;
+  const details = document.createElement("p");
+  details.textContent = [mission.category,mission.location,mission.budget !== null ? "Budget : " + mission.budget : ""].filter(Boolean).join(" • ");
+  card.append(title,description,details);
+  list.appendChild(card);
+ });
+}
 // 7. RESTAURATION DE LA SESSION
 async function startApp(){
  const {data,error}=await supabaseClient.auth.getSession();
